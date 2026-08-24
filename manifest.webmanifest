@@ -1,6 +1,6 @@
 {
-  "name": "Caliper",
-  "short_name": "Caliper",
+  "name": "Caliper 1.6",
+  "short_name": "Caliper 1.6",
   "description": "A macro tracker built around your Technogym body-composition data.",
   "start_url": ".",
   "scope": ".",
