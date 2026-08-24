@@ -1,7 +1,7 @@
 /* Caliper service worker — cache the shell so the app opens with no signal.
    Food-database lookups always go to the network and are never cached here;
    products you have already used are stored in IndexedDB by the app itself. */
-const CACHE = 'caliper-ec5caf94a4';
+const CACHE = 'caliper-1.5-3438d2e0';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png'];
 
 self.addEventListener('install', e => {
