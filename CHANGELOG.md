@@ -1,0 +1,364 @@
+# Caliper — version history
+
+The version is shown in the corner of the top bar and on the Plan screen, so you
+can always tell which build a phone is running. It is deliberately not part of
+the Home Screen label.
+
+## 2.1 — the tab bar is gone
+
+Navigation, rebuilt. Every screen and every feature is still here; what changed
+is how you move between them and what is permanently on the screen while you do.
+
+### Why the old bar had to go
+
+Five destinations of equal weight, one of which was not a destination at all.
+You open Today dozens of times a day and Plan a few times a year, and the bar
+gave them the same size and the same distance from your thumb. **Add** was the
+most frequent action in the app wearing a destination's clothes in a row of
+destinations. And it cost 56 px on every screen, including the ones you never
+switch away from.
+
+### What replaces it
+
+- **The deck.** Today, History, Body and Plan sit side by side as one strip four
+  screens wide, and you swipe between them. Nothing is hidden and nothing is
+  unmounted; moving between surfaces moves the strip. The swipe only engages
+  when the gesture is clearly sideways, and never when it started on a chart, a
+  chip row or a slider, so nothing that scrolls horizontally has to fight it.
+- **The action bar.** The bottom of the screen belongs to the thing you actually
+  do. One wide button, thumb height, is Add food.
+- **The handle is the rail.** Four segments above that button show which surface
+  you are on, and the same element is what you tap or pull up to jump between
+  them. A position indicator and a grab handle would have been two pieces of
+  chrome each doing half a job.
+- **The dial is three controls.** An arc opens that macro. The inner ring opens
+  History. The middle opens the day in full. A figure opens the thing behind it,
+  which is the rule the rest of the app already followed.
+
+### The date strip is gone
+
+It cost a permanent row under the header to show seven days, and it could not
+reach the eighth. **The title is the control now** — it carries a chevron, and
+tapping it opens a fortnight with what each day actually came to, a mark on the
+days you trained, and a date field for anything older. On a day that is not
+today, a "Today" button appears in the header to get back.
+
+### Also
+
+- The daylight background is lighter and less saturated. A full phone screen at
+  the old value read tinted and faintly minty rather than like paper. The night
+  ground went deeper and calmer to match. Every dependent rung moved with it.
+- The page no longer scrolls as a document. The shell is fixed and each surface
+  scrolls inside itself, which is what makes a horizontal deck possible at all.
+
+Checked as before: every surface rendered in both themes at 320, 393 and 430 px
+with computed colours and box sizes read back, plus a run through the new
+navigation — swipe both ways, a vertical drag that must *not* switch surface,
+the pull-up, the day picker, all three dial regions, and logging a food end to
+end. No text falls below its contrast requirement and nothing interactive is
+under 44 px.
+
+## 2.0 — Moss drench
+
+A complete visual rebuild. Every figure, every food and every calculation is
+exactly where it was; nothing about what the app knows has changed. What changed
+is what it looks like, and how much of it you have to read.
+
+### The day is a picture now
+
+- **Today opens with a dial.** Three arcs sized by the energy each macro
+  contributed, a notch at four fifths of the way round marking your target, and
+  the last fifth left open so going over reads as travel past a line rather than
+  as a full bar. You can read the day without reading a word.
+- **One inner ring is your last seven days**, on the same scale. Today outside
+  it means heavier than usual; inside means lighter. A ring per day was tried
+  and thrown away — six rings turn the middle into a bullseye and swallow the
+  figure.
+- **The screen lost most of its words.** The four micronutrient meters, the
+  paragraph about what is left, and the three insight boxes are all still in the
+  app; they are one tap away instead of one scroll away. Tapping the middle of
+  the dial opens the day in full. Tapping an arc opens that macro — its
+  fortnight, why its target is what it is, and the foods that actually made it up.
+- **History and Body open with their picture too**, not with four summary tiles
+  you had to read before you could look.
+
+### Moss drench
+
+- **The ground is part of the palette.** The page, the surfaces, the hairlines
+  and the unfilled part of every meter are all the same moss, a step apart — the
+  palest rung in daylight, the deepest at night. It is not white and it is not
+  black in either theme.
+- **The three macros are three rungs of one green band**, ordered by lightness.
+  Earlier attempts were evenly spaced triads, which is what an algorithm makes
+  rather than what looking at something makes. It is also safer: the band
+  separates on lightness, and lightness is the one thing colour blindness leaves
+  alone.
+- **Rust means exactly one thing: past target.** It appears nowhere else — not
+  on delete, not on errors, not for emphasis.
+- **Brass is gone.** What you can press is the deepest rung of the band in
+  daylight and the brightest at night, so the colour that means "tap this" is
+  inside the palette rather than imported into it.
+
+### Carbohydrate is banded
+
+Colour is not the only channel available. Carbs is drawn with fine banding
+running across it — in the dial, in its swatch, in a meter, in an allocation bar,
+in every chart and in the legend. Colour and texture both say which macro it is,
+so neither has to carry it alone, and the mark is recognisable without reading a
+key. The gaps are painted in the ground colour, which only works because the
+ground is in the palette.
+
+### Type
+
+The Plex file in this folder has carried a **100 to 700 weight axis** since the
+day it was added, and the app declared 400 to 600. Opening that up is where the
+scale contrast comes from and it added no bytes. A figure that is the point of
+its block is now set in the sans at a light weight; a figure inside a table or a
+list row stays in the mono, where lining up matters more than presence.
+
+Section labels became sentence-case headings on a rule. The markup had always
+distinguished a heading from a label — one was written as a div, the other as a
+span — so the two could finally be typeset differently in one rule instead of at
+thirty call sites.
+
+### Smaller things
+
+- The weight trend on Body was drawn in the protein colour, so the loudest line
+  on that screen was wearing the mark that means protein everywhere else. Scale
+  weight is ink now.
+- Total intake in History was drawn in a macro colour for the same reason. Also
+  ink.
+- A destructive button used white text on the flag colour, which is a light
+  coral in the dark theme and was unreadable on it.
+- The two theme-colour tags and the status-bar fallback carry the new grounds,
+  so the notch area matches the page in both themes.
+
+Checked the same way as before: every screen rendered in both themes at 320, 393
+and 430px, with computed colours and box sizes read back. No text falls below
+its contrast requirement, nothing interactive is under 44px, and logging a food
+end to end still works.
+
+## 1.11 — the readout stops looking like a card
+
+A structural pass over how the app is put together. Every figure, every food and
+every calculation is exactly where it was in 1.10; what changed is which things
+look important and which things look alike.
+
+- **There is an instrument now.** Every screen used to be six white rounded
+  boxes stacked on grey — the energy readout, the meters, the micros, the log
+  and the notes all drawn in the same container, so nothing on the screen could
+  say it mattered more than anything else. The day's reading, and the workout
+  clock, now sit on a dark plate that is the one instrument on their screen.
+  Everything else is paper around it.
+- **Sections have headings instead of shouting.** Section labels were 11px
+  uppercase with wide tracking, used eight to twelve times a screen, which made
+  the day's verdict and an empty snack bucket look identical. They are now
+  ordinary sentence-case headings on a rule. The wording did not change; it was
+  already written that way in the source.
+- **Going over a target looks different from filling it.** An under-target bar
+  at 100% and an over-target bar looked the same — both simply full. The target
+  now sits at four fifths of the track with a tick on it, and an over-run
+  crosses that line into a hatched lane. The remaining figure has its own
+  column, so it stops moving as the digits change width.
+- **The energy bar can be compared between days.** It divided by whichever of
+  target or intake was larger, so a 3 100 kcal day and a 2 000 kcal day both
+  drew a full bar. It is now pinned to the target, and each segment states its
+  own energy underneath.
+- **The food list reads down instead of across.** Energy — the number you are
+  actually choosing on — was 12px grey inside a run-on subtitle, while the
+  macros were one string that shifted sideways on every row. Protein, carbs, fat
+  and energy are now four fixed columns that line up down the whole list, in
+  the search results and in the day's log alike.
+- **Plan is navigable.** It was one 4 400px scroll, so reaching your height
+  meant passing the entire engine explainer. It is now nine folding sections
+  with an index across the top, and it remembers what you left open.
+- **Dropdowns look like dropdowns.** Every select in the app had its native
+  control stripped off with nothing put back, so choosing your country or your
+  RMR source looked exactly like a text box. They have a chevron now.
+- **A settings row is tappable across its whole width**, not only on the switch
+  at the far end of it.
+- **Twelve rows of "Full body-composition scan"** were the one thing every
+  reading had in common, so it is said once. Each reading now shows the step
+  from the reading before it, which is what a reading log is for.
+- **Thirty rows of "373 g protein · 296 g carbs · 158 g fat"** in History are
+  now a deviation ledger: each day plots its distance from that day's own
+  target against a shared zero line, so a heavy run is visible as a run.
+- **Brass means you can press it.** The app's own principle, applied: notes and
+  insights were painted brass despite doing nothing when tapped. They are plain
+  recesses now, and colour on a note means a status rather than a brand.
+- **Total intake is no longer drawn in the protein blue** it shares with the
+  chart directly below it.
+- **The weight trend chart** is a quarter taller. It is the most consequential
+  chart in the app and it was the smallest.
+- **Smaller things.** The "logged today" dot vanished against the selected day
+  in the dark theme (1.87:1) and no longer does. The rate control ran off the
+  edge of a 320px screen. The carb-shift slider was a 16px tap target against a
+  44px commitment. Over-budget stopped turning the headline figure red: the app
+  reports which side of the line you are on, it does not tell you how to feel
+  about it.
+
+Checked the same way as 1.10 — by rendering every screen in both themes at 320,
+393 and 430px and reading back computed colours and box sizes. No text falls
+below its contrast requirement and nothing interactive is under 44px.
+
+## 1.10 — legibility, hit area, and no more calling out for fonts
+
+A pass over how the app reads and how it takes a tap, rather than what it can do.
+Nothing was added and nothing was removed; every figure and every food is where
+it was in 1.9.
+
+- **Secondary text is readable in daylight now.** The grey that carries portions,
+  sources, dates and every form label sat at 3.2:1 against a white card in the
+  light theme, well under the 4.5:1 that small text needs. It has been darkened
+  in light and lightened in dark. Every piece of text in the app now measures at
+  least 4.6:1 against what is actually behind it, in both themes, on every
+  screen — checked by rendering the app and reading back the computed colours
+  rather than by eye.
+- **Placeholders** were at 2.5:1, which made them decoration. They now carry the
+  same weight as the text they stand in for.
+- **The macro meters are visible.** Fat and carbs were at 2.4:1 and 2.7:1
+  against their own track — the two fills you check most were the two hardest to
+  see. Both have been darkened for the light theme and re-checked for
+  colour-blind separation; the dark theme was already fine and is untouched.
+- **Everything you can tap is at least 44 px.** The delete-a-set button was
+  31x26. Segmented controls, small buttons, filter chips and the settings
+  switches were all between 26 and 38 px tall. The visual density is unchanged:
+  each control now carries an invisible 44 px target centred on it.
+- **Pinch-zoom works.** The page was locked at scale 1, which is exactly the
+  wrong thing to do to an app full of 10 px figures.
+- **Text follows your phone's text-size setting.** The whole type scale was in
+  fixed pixels, so making text bigger in iOS or the browser did nothing at all.
+  It is in rem now, and the layout was checked at 200% for overflow.
+- **The typefaces ship with the app.** IBM Plex used to be fetched from Google on
+  first paint, which meant a cold start on a bad signal waited on somebody else's
+  server before drawing anything — awkward for an app that claims to open with no
+  signal. The four faces are now served from your own host and cached with the
+  shell. Caliper's only remaining network call is the Open Food Facts lookup you
+  ask for.
+- **Charts scrub without stalling.** The tooltip measured the chart's geometry on
+  every single pointer event and rebuilt its markup each time. It now measures
+  once per gesture and paints once per frame.
+- **Callouts lost their left stripe** in favour of a full hairline border and a
+  square radius.
+- **Form labels are sentence case.** Field labels and section labels were sharing
+  one 11 px uppercase treatment, which flattened the difference between a heading
+  and something you are about to type into.
+- The rest timer no longer floats on top of an open sheet.
+- Choosing Light or Dark by hand now moves the status-bar colour with it, instead
+  of leaving it to follow the phone's setting.
+- The Home Screen label is **Caliper**, not "Caliper 1.10" — the build number
+  stays in the corner of the top bar and on the Plan screen, where it was useful,
+  and out of the app's name, where it was not.
+- Scanner: the frame buffer is only reallocated when the frame size actually
+  changes, and the screen no longer rebuilds itself two or three times in one
+  frame when several things update at once. Scroll position survives a rebuild.
+
+## 1.9 — supplements, ready meals and retailer items
+- **USN Hyperbolic Mass gH** from the published panel, with scoop, 3-scoop and
+  full 300 g serving sizes.
+- **Woolworths items verified from their own panels**: Crumbed Chicken Strips,
+  Crunchy Nacho Chicken Breast Strips, Chicken Pie, Mini Quiche Lorraine.
+- 27 more prepared, frozen, snack and dessert items — samosas (veg and meat),
+  spring rolls, chicken kiev, crumbed hake, meatballs, lasagne, cottage pie,
+  butter chicken, macaroni cheese, frozen pizza, oven chips, stir-fry veg,
+  frozen berries, cheesecake, chocolate mousse, brownie, carrot cake, ice cream,
+  flavoured yoghurt, nachos, pretzels, trail mix, rice cakes, dried mango and a
+  hummus snack pack.
+- Branded bundled items now carry a warning that recipes get reformulated, and
+  point you at scanning the pack instead.
+- 290 foods, all reconciling.
+
+## 1.8 — the scanner fix, and nutrition past the macros
+- **Fixed a real scanner bug.** A code printed to the edge of its sticker has no
+  quiet zone, and two of the three corner patterns were being lost. The margin
+  has to be added to the greyscale *before* thresholding, not to the bitmap
+  after — doing it the wrong way round looks identical and does nothing.
+- The decoder now tries five passes per frame: as-is, with a quiet zone added,
+  half-scale, and both polarities for white-on-dark labels.
+- Machine scanning accepts a plain barcode as well, in case the label carries one.
+- Live frames are read at higher resolution (760 px, was 520).
+- **Scanner check**: photograph a code that will not read and the app reports what
+  it saw — contrast, how many corner squares it found, module size — so a failure
+  is diagnosable instead of silent.
+- **Nutrient status**: 15 vitamins and minerals estimated over a 7/14/30-day
+  window, with shortfalls called out. Every food carries a composition class and
+  the profile for that family; the app is explicit that these are estimates.
+- **Protein quality**: leucine and essential amino acids per day and per meal,
+  against the ~2.5 g leucine threshold that actually triggers the response.
+  Amino-acid profiles are stable per protein source, so these are confident.
+- South African fortification of maize meal and wheat flour is reflected — pap
+  and bread carry vitamin A, B vitamins, folic acid, iron and zinc here.
+- Live heart rate shelved; the watch import stays.
+
+## 1.7 — live heart rate
+- **Relay route**: pair your strap or watch to an app that already holds Bluetooth
+  permission (Pulsoid), paste its access token once, and Caliper subscribes to the
+  live reading over an ordinary web connection. This works inside the app on your
+  Home Screen — which is what the Bluetooth workarounds cannot do.
+- **Direct Bluetooth** where the browser allows it (Bluefy on iOS, Chrome
+  elsewhere) — standard Heart Rate Service, any monitor, no account. The button
+  only appears where it can actually work.
+- Live BPM, zone and running energy on the workout screen, with a sparkline.
+- When heart rate is measured, it **sets** the session's energy instead of METs:
+  Keytel evaluated per sample and integrated over time.
+- Heart-rate zones from your measured maximum, or Tanaka (208 − 0.7 × age).
+- Dropouts are not counted as effort — a gap over 30 seconds contributes nothing.
+- Average, peak, time-in-zone and a downsampled trace stored with the session.
+
+## 1.6 — heart rate, watches, and nutrition in depth
+- Version number now sits in the top bar on every screen.
+- **Watch import**: .TCX (Garmin, Polar, Wahoo, Coros, Suunto), .GPX with
+  heart-rate extensions, and the Apple Health export — workouts, resting heart
+  rate, HRV, VO₂max, weight and body fat.
+- Where a workout carries heart rate but no energy figure, energy is derived
+  with the Keytel equation from heart rate, mass, age and VO₂max.
+- Resting heart-rate trend on Body, read against your own earlier baseline —
+  a rise while dieting is the clearest cheap signal of under-recovery.
+- **Nutrition in depth** from Today: protein density, energy density, fibre and
+  sodium per 1000 kcal, saturated and sugar share of energy, ultra-processed
+  share, and micronutrients where the data genuinely exists.
+- **Per-meal protein distribution** against the ~0.4 g/kg threshold — the
+  closest thing to an absorption metric that food logging honestly supports.
+- **Nutritional status** on Body: phase angle and extracellular-water share from
+  your bioimpedance scans, framed as a trend against your own history.
+- Charts now refuse non-finite coordinates rather than rendering broken marks.
+
+## 1.5 — takeaway, retailer brands, versioning
+- Version number now carried in the app name, the Plan screen and the file name.
+- 15 takeaway items: fried chicken by the piece and as a two-piece-with-chips
+  meal, wings, nuggets, beef and crumbed-chicken burgers, slap chips, hash brown,
+  fried breakfast, thick milkshake, soft-serve, sundae — plus two brand-verified
+  entries (McDonald's Big Mac, KFC Streetwise Two Piece).
+- Creating a food offers South African shop and takeaway brands as one-tap chips,
+  so a product that fails to scan takes seconds to add.
+- A missed barcode now leads straight into adding it off the pack.
+- 258 foods, all reconciling.
+
+## 1.4 — the South African food table
+- Bundled table expanded to 243 foods with local staples throughout.
+- Every food carries its source, shown when you pick a portion.
+- `tools/audit_foods.py` added and wired into the build as a gate: stated energy
+  is reconciled against each food's own macros, plus structural checks.
+- Corrections from cross-referencing: droëwors, maize meal, rusks, broccoli,
+  vetkoek. Boerewors split into three fat levels.
+- Product search defaults to South Africa and widens worldwide by itself.
+- South African barcodes (GS1 600/601) recognised.
+
+## 1.3 — scanning that works in a real gym
+- Take a photo instead: hands the shot to the native camera and decodes the still.
+- Straight back to: your regular machines, one tap, no scanning.
+- Tap to log: iOS Shortcuts + NFC route, with the storage-isolation caveat.
+
+## 1.2 — the workout tracker
+- Scan a machine's QR sticker, log sets, finish; energy feeds the macro engine.
+- QR reader written from scratch — no libraries, nothing leaves the phone.
+- Rest timer, last-session numbers pre-filled, estimated 1RM and volume over time.
+- Manual logs overlapping a Technogym record are never counted twice.
+
+## 1.1 — hosting fixes
+- Removes any bar a host injects into the page.
+- The page is fetched network-first, so re-uploads land immediately.
+
+## 1.0 — first build
+- Technogym import, adaptive macro engine, barcode scanning, body-composition
+  history, meal history, the maths laid out step by step.

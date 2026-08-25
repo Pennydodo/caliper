@@ -1,8 +1,16 @@
 /* Caliper service worker — cache the shell so the app opens with no signal.
    Food-database lookups always go to the network and are never cached here;
    products you have already used are stored in IndexedDB by the app itself. */
-const CACHE = 'caliper-ec5caf94a4';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png'];
+const CACHE = 'caliper-2.1-8fed24cd';
+const SHELL = [
+  './', './index.html', './manifest.webmanifest',
+  './icon-192.png', './icon-512.png', './icon-180.png',
+  // The typefaces are part of the shell now. They used to be fetched from
+  // Google on first paint, which meant a cold start on a bad signal blocked on
+  // somebody else's server before the app would draw.
+  './plex-sans-var.woff2', './plex-sans-cond-600.woff2',
+  './plex-mono-400.woff2', './plex-mono-500.woff2',
+];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -16,15 +24,6 @@ self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
   if (url.origin === 'https://world.openfoodfacts.org') return;          // always live
-  if (url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com') {
-    e.respondWith(caches.open(CACHE).then(async c => {
-      const hit = await c.match(e.request);
-      if (hit) return hit;
-      try { const res = await fetch(e.request); c.put(e.request, res.clone()); return res; }
-      catch (err) { return new Response('', { status: 504 }); }
-    }));
-    return;
-  }
   if (url.origin !== location.origin) return;
   // The page itself is network-first, so re-uploading the app takes effect the
   // next time it opens online instead of hiding behind a cached copy.
